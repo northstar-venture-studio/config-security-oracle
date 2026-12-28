@@ -1,0 +1,20 @@
+name: Config Security Oracle
+description: Audit configuration files for leaked secrets and misconfigurations, with Ed25519-signed receipts.
+inputs:
+  paths:
+    description: Space-separated config files to audit
+    required: false
+    default: ""
+  fail-on:
+    description: Verdict that fails the job (BLOCK or WARN)
+    required: false
+    default: BLOCK
+runs:
+  using: composite
+  steps:
+    - name: Audit configs
+      shell: bash
+      run: node "${{ github.action_path }}/cfgsec-action.mjs"
+      env:
+        CFGSEC_PATHS: ${{ inputs.paths }}
+        CFGSEC_FAIL_ON: ${{ inputs.fail-on }}

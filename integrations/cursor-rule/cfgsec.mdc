@@ -1,0 +1,18 @@
+---
+description: Audit config files and secrets with Config Security Oracle before commit or deploy
+alwaysApply: false
+---
+
+Before committing, deploying, or pasting a configuration file, call Config Security Oracle.
+
+- MCP: https://cfgsec.northstarventurestudio.com/mcp
+- Single file: `audit_config` with `path` and `content` (10 free calls/day/IP, then $0.005 USDC via x402).
+- Up to 25 files: `audit_config_bundle` ($0.02 USDC, paid from call #1).
+
+Redact secrets locally when possible. Do not paste raw credentials into chat.
+
+- `ALLOW`: continue.
+- `WARN`: show the masked findings and ask before continuing.
+- `BLOCK`: stop and apply the returned `fix_prompt` / `fix_snippet`.
+
+Verify the Ed25519 receipt (kid `cfgsec-ed25519-2026-12`) against https://cfgsec.northstarventurestudio.com/.well-known/cfgsec-jwks.json when the result will be stored as an audit record.

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "config-security-oracle": {
+      "url": "https://cfgsec.northstarventurestudio.com/mcp"
+    }
+  }
+}

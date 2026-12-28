@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.northstar-venture-studio/config-security-oracle",
+  "title": "Config Security Oracle",
+  "description": "Signed config and secret audits for AI agents: mcp.json, Docker, IAM, CORS, and .env.",
+  "repository": {
+    "url": "https://github.com/northstar-venture-studio/config-security-oracle",
+    "source": "github"
+  },
+  "websiteUrl": "https://cfgsec.northstarventurestudio.com/llms.txt",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cfgsec.northstarventurestudio.com/mcp"
+    }
+  ]
+}
